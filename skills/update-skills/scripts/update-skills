@@ -1,0 +1,92 @@
+#!/usr/bin/env -S nix shell nixpkgs#bash nixpkgs#git nixpkgs#jq nixpkgs#yq-go --command bash
+# Usage: update-skills                 show which registries have updates
+#        update-skills NAME...         update these registries
+#        update-skills --all           update every registry
+# Run it from a checkout of the skills repository.
+set -euo pipefail
+shopt -s inherit_errexit
+
+fail() { echo "error: $*" >&2; exit 1; }
+
+root=$(git rev-parse --show-toplevel)
+manifest=$root/registries.json
+[[ -f $manifest ]] || fail "no registries.json in $root; run this in the skills repository"
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+field() { jq -r --arg name "$1" ".[\$name] | $2" "$manifest"; }
+
+latest_revision() {
+  local refs
+  refs=$(git ls-remote "$(field "$1" .repository)" "$(field "$1" .ref)" "$(field "$1" .ref)^{}")
+  [[ -n $refs ]] || fail "$1: upstream has no ref $(field "$1" .ref)"
+  tail -n 1 <<<"$refs" | cut -f 1
+}
+
+show_status() {
+  local name current latest
+  for name in $(jq -r 'keys[]' "$manifest"); do
+    current=$(field "$name" '.revision // "none"')
+    latest=$(latest_revision "$name")
+    if [[ $current == "$latest" ]]; then
+      echo "$name: current"
+    else
+      echo "$name: update available, ${current:0:12} -> ${latest:0:12}"
+    fi
+  done
+}
+
+check_skill() {
+  local skill=$1 directory=$2 staged=$3 declared elsewhere
+  [[ -f $directory/SKILL.md ]] || fail "$skill: upstream path has no SKILL.md"
+  [[ -z $(find "$directory" -type l) ]] || fail "$skill: contains symbolic links"
+  declared=$(yq --front-matter=extract '.name' "$directory/SKILL.md") || fail "$skill: invalid frontmatter"
+  [[ $declared == "$skill" ]] || fail "$skill: frontmatter names it $declared"
+  [[ -n $(find "$staged" "$directory" -maxdepth 1 -iname 'LICENSE*') ]] || fail "$skill: no license upstream"
+  elsewhere=$(find "$root/skills" -path "$root/skills/vendor/$(basename "$staged")" -prune \
+    -o -path "*/$skill/SKILL.md" -print)
+  [[ -z $elsewhere ]] || fail "$skill: already defined by $elsewhere"
+}
+
+update() {
+  local name=$1 checkout=$work/$1.git staged=$work/staged/$1 revision skill path from to
+  [[ $(field "$name" 'type') == object ]] || fail "unknown registry: $name"
+
+  git init -q "$checkout"
+  git -C "$checkout" fetch -q --depth 1 "$(field "$name" .repository)" "$(field "$name" .ref)"
+  revision=$(git -C "$checkout" rev-parse 'FETCH_HEAD^{commit}')
+  git -C "$checkout" -c advice.detachedHead=false checkout -q "$revision"
+
+  mkdir -p "$staged"
+  find "$checkout" -maxdepth 1 -type f -iname 'LICENSE*' -exec cp {} "$staged/" \;
+  while IFS=$'\t' read -r skill path; do
+    [[ -d $checkout/$path ]] || fail "$skill: $path no longer exists upstream"
+    cp -r "$checkout/$path" "$staged/$skill"
+  done < <(field "$name" '.skills | to_entries[] | [.key, .value] | @tsv')
+
+  while IFS=$'\t' read -r from to; do
+    find "$staged" -name '*.md' -exec sed -i "s|$from|$to|g" {} +
+  done < <(field "$name" '.replace // {} | to_entries[] | [.key, .value] | @tsv')
+
+  while read -r skill; do
+    check_skill "$skill" "$staged/$skill" "$staged"
+  done < <(field "$name" '.skills | keys[]')
+  if [[ $(field "$name" 'has("replace")') == true ]] && grep -rnE "\b$name:[a-z]" --include='*.md' "$staged"; then
+    fail "$name: the references above need an entry in \"replace\""
+  fi
+
+  mkdir -p "$root/skills/vendor"
+  rm -rf "$root/skills/vendor/$name"
+  cp -r "$staged" "$root/skills/vendor/$name"
+  jq --arg name "$name" --arg revision "$revision" '.[$name].revision = $revision' "$manifest" >"$work/manifest"
+  cat "$work/manifest" >"$manifest"
+  echo "$name: ${revision:0:12}"
+}
+
+case ${1-} in
+  '') show_status ;;
+  --all) for name in $(jq -r 'keys[]' "$manifest"); do update "$name"; done ;;
+  -*) fail "unknown option: $1" ;;
+  *) for name in "$@"; do update "$name"; done ;;
+esac

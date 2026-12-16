@@ -1,0 +1,51 @@
+{
+  "anthropic": {
+    "repository": "https://github.com/anthropics/skills",
+    "ref": "main",
+    "skills": {
+      "docx": "skills/docx",
+      "frontend-design": "skills/frontend-design",
+      "pdf": "skills/pdf",
+      "pptx": "skills/pptx",
+      "xlsx": "skills/xlsx"
+    },
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  "hunk": {
+    "repository": "https://github.com/modem-dev/hunk",
+    "ref": "v0.25.0",
+    "skills": {
+      "hunk-extensions": "packages/hunk/skills/hunk-extensions",
+      "hunk-review": "packages/hunk/skills/hunk-review"
+    },
+    "revision": "03f7ea41946da29e6e814165af70247fdca03912"
+  },
+  "mattpocock": {
+    "repository": "https://github.com/mattpocock/skills",
+    "ref": "main",
+    "skills": {
+      "codebase-design": "skills/engineering/codebase-design",
+      "domain-modeling": "skills/engineering/domain-modeling",
+      "grilling": "skills/productivity/grilling",
+      "writing-for-agents": "skills/productivity/writing-for-agents"
+    },
+    "revision": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
+  },
+  "superpowers": {
+    "repository": "https://github.com/obra/superpowers",
+    "ref": "main",
+    "skills": {
+      "brainstorming": "skills/brainstorming",
+      "systematic-debugging": "skills/systematic-debugging",
+      "test-driven-development": "skills/test-driven-development",
+      "verification-before-completion": "skills/verification-before-completion"
+    },
+    "replace": {
+      "superpowers:writing-plans": "plan-iteration",
+      "superpowers:writing-skills": "skill-creation",
+      "superpowers:test-driven-development": "test-driven-development",
+      "superpowers:verification-before-completion": "verification-before-completion"
+    },
+    "revision": "522986dabe61efd8bee711a6ffe30df679cf6195"
+  }
+}
