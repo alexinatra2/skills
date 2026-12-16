@@ -1,6 +1,6 @@
 ---
 name: vue-composables
-description: Use when writing or reviewing Vue composables: extraction boundaries, reactive inputs, return shape, and lifecycle cleanup.
+description: "Use when writing or reviewing Vue composables: extraction boundaries, reactive inputs, return shape, and lifecycle cleanup."
 ---
 
 # Vue Composables

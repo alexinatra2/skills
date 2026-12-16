@@ -1,6 +1,6 @@
 ---
 name: nix-flakes
-description: Use when creating, reviewing, or changing a Nix flake: inputs, follows, outputs, lockfile, channel choice, and repository layout.
+description: "Use when creating, reviewing, or changing a Nix flake: inputs, follows, outputs, lockfile, channel choice, and repository layout."
 ---
 
 # Flakes

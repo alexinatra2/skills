@@ -1,6 +1,6 @@
 ---
 name: vue-typescript
-description: Use when typing Vue code: props, emits, slots, models, template refs, provide/inject, generic components, and vue-tsc.
+description: "Use when typing Vue code: props, emits, slots, models, template refs, provide/inject, generic components, and vue-tsc."
 ---
 
 # Vue TypeScript

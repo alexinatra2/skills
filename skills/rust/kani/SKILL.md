@@ -1,6 +1,6 @@
 ---
 name: kani
-description: Install and use Kani (model-checking/kani) to model-check Rust with `cargo kani`: proof harnesses, kani::any, unwinding bounds, stubbing, contracts, and CI.
+description: "Install and use Kani (model-checking/kani) to model-check Rust with `cargo kani`: proof harnesses, kani::any, unwinding bounds, stubbing, contracts, and CI."
 ---
 
 # Kani

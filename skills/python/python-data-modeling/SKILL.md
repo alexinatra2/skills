@@ -1,6 +1,6 @@
 ---
 name: python-data-modeling
-description: Use when choosing or reviewing Python data types: dataclasses, attrs, pydantic, enums, NamedTuple, validation, and serialization.
+description: "Use when choosing or reviewing Python data types: dataclasses, attrs, pydantic, enums, NamedTuple, validation, and serialization."
 ---
 
 # Python Data Modeling

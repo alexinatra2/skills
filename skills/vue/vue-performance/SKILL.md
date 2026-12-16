@@ -1,6 +1,6 @@
 ---
 name: vue-performance
-description: Use to find and fix Vue performance problems: load time, update cost, large lists, reactivity overhead, and bundle size.
+description: "Use to find and fix Vue performance problems: load time, update cost, large lists, reactivity overhead, and bundle size."
 ---
 
 # Vue Performance

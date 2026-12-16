@@ -1,6 +1,6 @@
 ---
 name: nix-modules
-description: Use when writing or reviewing a NixOS module: options, mkIf/mkMerge, host wiring, systemd units, tmpfiles, and module composition.
+description: "Use when writing or reviewing a NixOS module: options, mkIf/mkMerge, host wiring, systemd units, tmpfiles, and module composition."
 ---
 
 # NixOS Modules

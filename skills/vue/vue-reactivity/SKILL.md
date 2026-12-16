@@ -1,6 +1,6 @@
 ---
 name: vue-reactivity
-description: Use to audit or fix Vue reactivity: choosing ref, reactive, or shallow state; deriving with computed; and using watchers and cleanup correctly.
+description: "Use to audit or fix Vue reactivity: choosing ref, reactive, or shallow state; deriving with computed; and using watchers and cleanup correctly."
 ---
 
 # Vue Reactivity

@@ -1,6 +1,6 @@
 ---
 name: nix-flake
-description: Use when working in a repository that has flake.nix, or when adding project apps/checks: standard outputs, nix flake check, nix run .#<app> -- args, and pure evaluation.
+description: "Use when working in a repository that has flake.nix, or when adding project apps/checks: standard outputs, nix flake check, nix run .#<app> -- args, and pure evaluation."
 ---
 
 # Nix flake projects

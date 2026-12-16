@@ -1,6 +1,6 @@
 ---
 name: proc-macro-design
-description: Use when implementing Rust procedural macros: derive, attribute, or function-like.
+description: "Use when implementing Rust procedural macros: derive, attribute, or function-like."
 ---
 
 # Proc Macro Design

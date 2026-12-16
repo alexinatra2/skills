@@ -1,6 +1,6 @@
 ---
 name: async
-description: Use when writing or reviewing Rust async code: runtime, cancellation, timeouts, backpressure, and task lifecycle.
+description: "Use when writing or reviewing Rust async code: runtime, cancellation, timeouts, backpressure, and task lifecycle."
 ---
 
 # Async

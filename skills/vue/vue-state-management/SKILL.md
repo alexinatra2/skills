@@ -1,6 +1,6 @@
 ---
 name: vue-state-management
-description: Use when choosing or reviewing Vue state management: local state, shared composables, Pinia, and SSR-safe stores.
+description: "Use when choosing or reviewing Vue state management: local state, shared composables, Pinia, and SSR-safe stores."
 ---
 
 # Vue State Management

@@ -1,6 +1,6 @@
 ---
 name: vue-router
-description: Use when writing or reviewing Vue Router code: route setup, lazy loading, navigation guards, params, and route lifecycle cleanup.
+description: "Use when writing or reviewing Vue Router code: route setup, lazy loading, navigation guards, params, and route lifecycle cleanup."
 ---
 
 # Vue Router

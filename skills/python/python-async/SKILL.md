@@ -1,6 +1,6 @@
 ---
 name: python-async
-description: Use when writing or reviewing asyncio code: tasks, cancellation, timeouts, backpressure, and lifecycle.
+description: "Use when writing or reviewing asyncio code: tasks, cancellation, timeouts, backpressure, and lifecycle."
 ---
 
 # Python Async

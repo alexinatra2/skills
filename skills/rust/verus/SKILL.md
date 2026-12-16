@@ -1,6 +1,6 @@
 ---
 name: verus
-description: Install and use Verus (verus-lang/verus) to formally verify Rust with `cargo verus`: project wiring, specs, proofs, vstd, and verification debugging.
+description: "Install and use Verus (verus-lang/verus) to formally verify Rust with `cargo verus`: project wiring, specs, proofs, vstd, and verification debugging."
 ---
 
 # Verus

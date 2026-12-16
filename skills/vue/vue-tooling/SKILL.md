@@ -1,6 +1,6 @@
 ---
 name: vue-tooling
-description: Use when setting up or fixing Vue project tooling: Vite, Volar, vue-tsc, ESLint, Vitest, and DevTools.
+description: "Use when setting up or fixing Vue project tooling: Vite, Volar, vue-tsc, ESLint, Vitest, and DevTools."
 ---
 
 # Vue Tooling

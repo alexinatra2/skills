@@ -1,6 +1,6 @@
 ---
 name: vue-best-practices
-description: Use when writing or reviewing Vue components: SFC structure, component boundaries, props and events, template rules, and styling.
+description: "Use when writing or reviewing Vue components: SFC structure, component boundaries, props and events, template rules, and styling."
 ---
 
 # Vue Best Practices
