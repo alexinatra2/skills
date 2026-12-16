@@ -1,6 +1,6 @@
 ---
 name: audit
-description: Use when asked to audit or review specific code, a file, module, or change. Apply the general and language-specific skills below. For a whole-repo quality report use `ponytail-audit`; for a change-quality review use `ponytail-review`.
+description: Use when asked to audit or review specific code, a file, module, or change. Apply the general and language-specific skills below.
 ---
 
 # Audit

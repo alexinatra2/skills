@@ -20,20 +20,21 @@ Inventory every issue in the session. Split into work packages where each:
 Merge packages that share files or depend on each other, or run them one after
 another. Keep the width at two to four; more is review debt.
 
-Print one table row per package (slug, goal, files, check), then use `question`
-to confirm. Free text is revision feedback. Start no work before approval.
+Print one table row per package (slug, goal, files, check), then ask the
+user to confirm. Free text is revision feedback. Start no work before approval.
 
 ## Start
 
 For each approved package call `feature_worktree` with `action=start`,
-`feature=<slug>`, `base=<base>`. Use the same base for every package and an
-empty or clean primary worktree. Record each returned `path`; on a refused start
-report `state=` and stop.
+`feature=<slug>`, `base=<base>`. Without that tool, use the Git commands in
+`feature-development`. Use the same base for every package and an empty or clean
+primary worktree. Record each absolute path. If a start fails, report why and
+stop.
 
 ## Delegate
 
-Spawn one `general` subagent per package with `background=true` and no shared
-session. Each prompt carries:
+Spawn one general-purpose subagent per package, in the background and with no
+shared session. Each prompt carries:
 
 - the absolute worktree path as the only working directory,
 - goal, scope, files to avoid, and the required check,
@@ -52,7 +53,7 @@ For each finished package:
    `git merge-tree --write-tree <base> feature/<slug>`.
    On conflicts, send the package back to its subagent to rebase onto `<base>`
    (never modify `<base>`), then re-run the check.
-3. Call `feature_worktree` with `action=handoff`.
+3. Call `feature_worktree` with `action=handoff`, if available.
 4. Report per package: branch, base, commit range, conflict check, and check
    results.
 

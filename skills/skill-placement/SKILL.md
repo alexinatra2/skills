@@ -44,13 +44,16 @@ belongs in the baseline.
 
 ## Names
 
-Repository skills start with the repository name, as in
-`woodservant-deployment`. Global names never do.
+Repository skills start with the repository name or its usual short form, as in
+`woodservant-deployment`, or name something only that repository has.
 
 A repository skill must not reuse a global name, because agents resolve the
 clash differently: Claude Code prefers the global skill, pi prefers the
 repository's, and opencode prefers the explicitly configured global path. With a
 distinct name, both load and the repository skill says how they combine.
+
+A repository shared with people who do not have this baseline may commit copies of
+global skills under their original names. Leave those copies in place.
 
 ## Location in a repository
 
